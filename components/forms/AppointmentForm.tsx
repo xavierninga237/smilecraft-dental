@@ -7,7 +7,7 @@ import { Check } from "lucide-react";
 import { appointmentSchema, type AppointmentValues } from "@/lib/schema";
 import { services } from "@/data/services";
 
-const times = ["Morning (8–11)", "Midday (11–2)", "Afternoon (2–5)", "Evening (5–7)"];
+const times = ["Morning (8 to 11)", "Midday (11 to 2)", "Afternoon (2 to 5)", "Evening (5 to 7)"];
 const today = new Date().toISOString().split("T")[0];
 
 export function AppointmentForm({ onDone }: { onDone: () => void }) {
@@ -40,7 +40,7 @@ export function AppointmentForm({ onDone }: { onDone: () => void }) {
       <div className="ok show">
         <div className="ic"><Check size={38} strokeWidth={2.2} /></div>
         <h3>Request received</h3>
-        <p>Thank you — a member of our team will call you shortly to confirm your appointment.</p>
+        <p>Thank you! Someone from our team will call you shortly to confirm your appointment.</p>
         <button className="btn btn-primary" style={{ marginTop: 24 }} onClick={onDone}>Done</button>
       </div>
     );
@@ -62,13 +62,13 @@ export function AppointmentForm({ onDone }: { onDone: () => void }) {
           </div>
           <div className="fld">
             <label>Phone</label>
-            <input type="tel" placeholder="(555) 123-4567" {...register("phone")} />
+            <input type="tel" placeholder="+1 (555) 555-0100" {...register("phone")} />
             {errors.phone && <span className="err-msg">{errors.phone.message}</span>}
           </div>
         </div>
         <div className="fld">
           <label>Email</label>
-          <input type="email" placeholder="jane@email.com" {...register("email")} />
+          <input type="email" placeholder="jane@example.com" {...register("email")} />
           {errors.email && <span className="err-msg">{errors.email.message}</span>}
         </div>
         <div className="f2">
@@ -80,7 +80,7 @@ export function AppointmentForm({ onDone }: { onDone: () => void }) {
           <div className="fld">
             <label>Preferred time</label>
             <select defaultValue="" {...register("time")}>
-              <option value="" disabled>Select…</option>
+              <option value="" disabled>Select a time</option>
               {times.map((t) => <option key={t}>{t}</option>)}
             </select>
             {errors.time && <span className="err-msg">{errors.time.message}</span>}
@@ -89,7 +89,7 @@ export function AppointmentForm({ onDone }: { onDone: () => void }) {
         <div className="fld">
           <label>Service</label>
           <select defaultValue="" {...register("service")}>
-            <option value="" disabled>Select a service…</option>
+            <option value="" disabled>Select a service</option>
             {services.map((s) => <option key={s.slug}>{s.title}</option>)}
           </select>
           {errors.service && <span className="err-msg">{errors.service.message}</span>}
@@ -100,7 +100,7 @@ export function AppointmentForm({ onDone }: { onDone: () => void }) {
         </div>
         {submitError && <span className="err-msg" role="alert">{submitError}</span>}
         <button type="submit" className="btn btn-gold" disabled={isSubmitting}>
-          {isSubmitting ? "Sending…" : "Confirm appointment request"}
+          {isSubmitting ? "Sending..." : "Request appointment"}
         </button>
       </form>
     </>

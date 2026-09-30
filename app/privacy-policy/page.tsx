@@ -26,7 +26,7 @@ export default function PrivacyPage() {
               <li>Withdraw consent for communications at any time</li>
             </ul>
             <h2>Contact</h2>
-            <p>For any privacy questions, email hello@smilecraftdental.com.</p>
+            <p>For any privacy questions, email hello@example.com.</p>
           </div>
         </Container>
       </section>

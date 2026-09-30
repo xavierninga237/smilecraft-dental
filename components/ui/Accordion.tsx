@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Plus } from "lucide-react";
 
 interface Item { q: string; a: string; }
 
 export function Accordion({ items }: { items: Item[] }) {
   const [open, setOpen] = useState<number | null>(0);
+  const refs = useRef<(HTMLDivElement | null)[]>([]);
   return (
     <div className="faq">
       {items.map((item, i) => {
@@ -17,7 +18,11 @@ export function Accordion({ items }: { items: Item[] }) {
               {item.q}
               <span className="pm"><Plus size={16} strokeWidth={2.4} /></span>
             </button>
-            <div className="ans" style={{ maxHeight: isOpen ? 320 : 0 }}>
+            <div
+              className="ans"
+              ref={(el) => { refs.current[i] = el; }}
+              style={{ maxHeight: isOpen ? (refs.current[i]?.scrollHeight ?? 600) : 0 }}
+            >
               <p>{item.a}</p>
             </div>
           </div>

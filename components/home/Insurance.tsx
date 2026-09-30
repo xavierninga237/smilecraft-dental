@@ -6,8 +6,8 @@ import { FadeIn } from "@/components/animations/FadeIn";
 import { INSURERS } from "@/lib/constants";
 
 const perks = [
-  { icon: CreditCard, t: "Flexible financing", d: "0% interest plans through CareCredit and in-house payment options." },
-  { icon: DollarSign, t: "Transparent pricing", d: "Detailed quotes before any treatment begins — no surprise bills, ever." },
+  { icon: CreditCard, t: "Flexible financing", d: "Spread the cost with 0% interest monthly plans and in-house payment options." },
+  { icon: DollarSign, t: "Transparent pricing", d: "You get a detailed quote before treatment starts. No surprise bills, ever." },
   { icon: BadgeCheck, t: "Insurance handled", d: "We file your claims directly and help you maximize your benefits." },
 ];
 
@@ -20,7 +20,7 @@ export function Insurance() {
             center
             eyebrow="Insurance & Payment"
             title="Care that works with your plan"
-            lead="We accept most major insurance providers and offer flexible financing — so cost never stands between you and a healthy smile."
+            lead="We work with most dental plans and offer flexible financing, so cost never stands between you and a healthy smile."
           />
         </FadeIn>
         <FadeIn delay={0.08}>

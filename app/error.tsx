@@ -11,7 +11,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         <span className="eyebrow">Something went wrong</span>
         <h1 className="h-sec">We hit an unexpected snag.</h1>
         <p className="lead" style={{ marginInline: "auto" }}>
-          Please try again — if the problem persists, give us a call and we&apos;ll help you book directly.
+          Please try again. If it keeps happening, give us a call and we&apos;ll help you book directly.
         </p>
         <button onClick={reset} className="btn btn-gold" style={{ marginTop: 28 }}>Try again</button>
       </Container>

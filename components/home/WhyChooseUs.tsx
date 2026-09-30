@@ -6,9 +6,9 @@ import { FadeIn } from "@/components/animations/FadeIn";
 
 const advantages = [
   { t: "Experienced specialists", d: "A multidisciplinary team with decades of combined expertise." },
-  { t: "Pain-free, gentle treatments", d: "Comfort-first techniques and sedation options for the anxious." },
+  { t: "Pain-free, gentle treatments", d: "Comfort-first techniques, plus sedation options for nervous patients." },
   { t: "Latest equipment", d: "3D imaging, intraoral scanners, and same-day digital crowns." },
-  { t: "Transparent pricing & flexible plans", d: "Clear quotes up front, with financing that fits your budget." },
+  { t: "Clear pricing and flexible plans", d: "Written quotes up front, with financing that fits your budget." },
 ];
 
 export function WhyChooseUs() {
@@ -20,7 +20,7 @@ export function WhyChooseUs() {
             <Image src="/images/clinic/clinic.webp" alt="Luxury modern dental clinic interior" width={1200} height={801} />
             <div className="badge">
               <span className="n">★ 4.9</span>
-              <span className="x"><b style={{ color: "var(--ink)" }}>Rated by 2,100+ patients</b><br />across Google &amp; Healthgrades</span>
+              <span className="x"><b>Rated by 2,100+ patients</b><br />across verified online reviews</span>
             </div>
           </div>
         </FadeIn>

@@ -3,7 +3,7 @@ import { appointmentSchema } from "@/lib/schema";
 
 /**
  * POST /api/appointments
- * Validates a booking request server-side. This is the integration point —
+ * Validates a booking request server-side. This is the integration point:
  * replace the "TODO" block with your CRM call, database insert, or email
  * (e.g. Resend, Twilio, a Google Sheet, or your practice-management API).
  */

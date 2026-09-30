@@ -7,3 +7,10 @@ export function cn(...classes: (string | false | null | undefined)[]): string {
 export function telHref(phone: string): string {
   return `tel:${phone.replace(/[^0-9+]/g, "")}`;
 }
+
+/** True when `href` is the current page (or a parent section of it). */
+export function isActivePath(pathname: string | null, href: string): boolean {
+  if (!pathname) return false;
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}

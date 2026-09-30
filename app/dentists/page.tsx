@@ -20,7 +20,7 @@ export default function DentistsPage() {
       <PageHero
         eyebrow="Meet the Dentists"
         title="The specialists behind your smile"
-        lead="Experienced, certified and genuinely kind — get to know the people who'll care for you."
+        lead="Experienced, certified and genuinely kind. Get to know the people who'll care for you."
       />
       <section className="pad">
         <Container>
@@ -28,7 +28,7 @@ export default function DentistsPage() {
             <FadeIn key={d.slug} delay={i * 0.04}>
               <article id={d.slug} className="profile" style={{ scrollMarginTop: 120 }}>
                 <div className="pimg">
-                  <Image src={d.image} alt={d.name} fill style={{ objectFit: "cover" }} sizes="300px" />
+                  <Image src={d.image} alt={d.name} fill style={{ objectFit: "cover", objectPosition: "center 20%" }} sizes="(max-width: 780px) 100vw, 300px" />
                 </div>
                 <div className="pbody">
                   <h3>{d.name}</h3>
@@ -52,15 +52,15 @@ export default function DentistsPage() {
                       <ul>{d.languages.map((e) => <li key={e}>{e}</li>)}</ul>
                     </div>
                   </div>
-                  <div style={{ display: "flex", gap: 18, alignItems: "center", flexWrap: "wrap" }}>
+                  <div className="awards">
                     {d.awards.map((a) => (
-                      <span key={a} style={{ display: "inline-flex", gap: 8, alignItems: "center", color: "var(--muted)", fontSize: 13.5 }}>
-                        <Award size={16} style={{ color: "var(--gold-deep)" }} />{a}
+                      <span key={a} className="award">
+                        <Award size={16} className="aw-ic" />{a}
                       </span>
                     ))}
                   </div>
                   <div style={{ marginTop: 22 }}>
-                    <Button variant="primary" book>Book with {d.name.split(" ")[1]}</Button>
+                    <Button variant="primary" book>Book with Dr. {d.name.split(" ").slice(-1)[0]}</Button>
                   </div>
                 </div>
               </article>

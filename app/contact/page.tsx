@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata(
   "Contact",
-  "Visit SmileCraft Dental — address, hours, parking and emergency contact. Book your appointment today.",
+  "Visit SmileCraft Dental. Address, hours, parking and emergency contact, plus online booking.",
   "/contact"
 );
 
@@ -15,7 +15,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Get In Touch"
         title="Let's build your healthier smile"
-        lead="Questions, bookings or emergencies — we're here and happy to help."
+        lead="Questions, bookings or emergencies, we're here and happy to help."
       />
       <Contact />
     </>

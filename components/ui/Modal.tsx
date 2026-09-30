@@ -2,6 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { X } from "lucide-react";
 
 interface Props {
   isOpen: boolean;
@@ -41,7 +42,7 @@ export function Modal({ isOpen, onClose, children }: Props) {
             exit={{ opacity: 0, y: 24, scale: 0.97 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >
-            <button className="mc" onClick={onClose} aria-label="Close">✕</button>
+            <button className="mc" onClick={onClose} aria-label="Close"><X size={18} /></button>
             {children}
           </motion.div>
         </motion.div>

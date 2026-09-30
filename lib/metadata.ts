@@ -4,7 +4,7 @@ import { SITE } from "./constants";
 export const baseMetadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} — ${SITE.tagline}`,
+    default: `${SITE.name} | ${SITE.tagline}`,
     template: `%s · ${SITE.name}`,
   },
   description: SITE.description,

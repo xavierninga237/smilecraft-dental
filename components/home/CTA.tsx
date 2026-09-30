@@ -1,3 +1,4 @@
+import { Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/animations/FadeIn";
@@ -15,7 +16,7 @@ export function CTA() {
             <p>Book your visit today and take the first step toward a healthier, more confident you.</p>
             <div className="row">
               <Button variant="gold" book>Book Appointment</Button>
-              <Button variant="light" href={telHref(SITE.phone)}>Call {SITE.phone}</Button>
+              <Button variant="light" href={telHref(SITE.phone)}><Phone size={16} /> {SITE.phone}</Button>
             </div>
           </div>
         </FadeIn>

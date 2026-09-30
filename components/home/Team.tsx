@@ -16,16 +16,16 @@ export function Team() {
             center
             eyebrow="Meet Our Dentists"
             title="The specialists behind your smile"
-            lead="A team chosen as much for their warmth as their skill — board-certified, endlessly curious, and genuinely invested in you."
+            lead="A team chosen as much for their warmth as their skill. Board-certified, always learning and genuinely invested in you."
           />
         </FadeIn>
         <Reveal className="team-grid" stagger={0.08}>
           {dentists.map((d) => (
             <RevealItem key={d.slug}>
-              <Link href={`/dentists#${d.slug}`} className="doc" style={{ display: "block" }}>
+              <Link href={`/dentists#${d.slug}`} className="doc">
                 <div className="ph">
-                  <Image src={d.image} alt={d.name} width={720} height={840} />
-                  <span className="yrs">{d.years} yrs</span>
+                  <Image src={d.image} alt={d.name} width={720} height={840} sizes="(max-width: 640px) 78vw, (max-width: 1080px) 45vw, 280px" />
+                  <span className="yrs">{d.years} years</span>
                 </div>
                 <div className="info">
                   <h3>{d.name}</h3>

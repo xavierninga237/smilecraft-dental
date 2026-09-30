@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "", "/about", "/services", "/dentists", "/testimonials", "/pricing",
     "/contact", "/privacy-policy", "/terms",
   ];
-  const serviceRoutes = ["cosmetic", "implants", "whitening", "orthodontics", "emergency"]
+  const serviceRoutes = services.map((s) => s.slug)
     .map((s) => `/services/${s}`);
 
   return [...routes, ...serviceRoutes].map((path) => ({

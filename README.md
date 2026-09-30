@@ -1,6 +1,6 @@
 # SmileCraft Dental
 
-A premium, luxury dental-clinic website — built as a portfolio concept.
+A premium dental clinic website, built as a portfolio concept.
 Modern dentistry presented with an Apple-smooth, navy-and-gold aesthetic.
 
 > **Status:** Concept / portfolio piece. All copy, pricing, dentist profiles
@@ -11,10 +11,25 @@ Modern dentistry presented with an Apple-smooth, navy-and-gold aesthetic.
 - **Next.js 15** (App Router) + **React 19**
 - **TypeScript**
 - **Tailwind CSS** (brand tokens) + hand-authored component CSS
-- **Framer Motion** — scroll reveals, counters, modal transitions
-- **React Hook Form + Zod** — validated appointment form
-- **lucide-react** — icon set
-- **next/font** — Playfair Display (display) + Inter (body)
+- **Framer Motion**: scroll reveals, counters, modal transitions
+- **React Hook Form + Zod**: validated appointment form
+- **lucide-react**: icon set
+- **next/font**: Playfair Display (display) + Inter (body)
+
+## Highlights
+
+- **Fully responsive**, tuned for 360px phones up to wide desktops. The nav collapses
+  into a hamburger below 1100px and opens a slide-in drawer with a services submenu,
+  quick actions (call, email, directions, theme) and a booking button.
+- **Before / after sliders** built from real image pairs. Drag with mouse or touch,
+  use the arrow keys, or tap Before / Split / After. A short hint animation plays
+  the first time the slider scrolls into view.
+- **Live opening status** ("Open now, closes 7 PM") computed from the clinic hours.
+- **Phone action bar** pinned to the bottom of the screen: Call, Book, Directions.
+- **Booking modal** that turns into a bottom sheet on phones, with validated fields.
+- **Swipeable testimonials** that pause on hover, plus keyboard support.
+- Back-to-top button with scroll progress, active nav links, swipeable team row on
+  phones, dark mode, skip link and reduced-motion support.
 
 ## Getting started
 
@@ -32,7 +47,7 @@ npm start
 
 ## Deploy
 
-Optimised for **Vercel** — push to GitHub and import the repo, or:
+Optimised for **Vercel**. Push to GitHub and import the repo, or:
 
 ```bash
 npx vercel
@@ -44,15 +59,16 @@ npx vercel
 app/                 App Router pages (home, about, services/*, dentists,
                      testimonials, pricing, contact, legal) + sitemap/robots/manifest
 components/
-  layout/            Navbar, Footer, TopBar, MobileMenu, ThemeSwitcher, PageHero, Loader…
+  layout/            SiteShell, Navbar, MobileMenu (drawer), TopBar, OpenStatus,
+                     MobileActionBar, BackToTop, Footer, PageHero, Loader...
   home/              Hero, TrustBar, Services, WhyChooseUs, BeforeAfter, Team,
                      Testimonials, Insurance, FAQ, CTA, Contact, ServiceDetail
-  ui/                Button, Container, SectionTitle, Modal, Accordion, Icons…
+  ui/                Button, Container, SectionTitle, Modal, Accordion, Icons...
   forms/             AppointmentForm, BookingProvider
   animations/        FadeIn, Reveal, Counter, MotionWrapper
 data/                services, dentists, testimonials, faq, pricing
 lib/                 constants, utils, seo, metadata, zod schema
-hooks/               useScroll, useTheme, useMediaQuery
+hooks/               useScroll, useTheme, useMediaQuery, useOpenStatus
 styles/              variables.css, animations.css, scrollbar.css
 types/               TypeScript models
 public/images/       hero, clinic, dentists, before-after, logos, favicon
@@ -73,11 +89,13 @@ Headings: **Playfair Display** · Body: **Inter**
 
 Site-wide details (phone, email, address, hours, social) live in
 `lib/constants.ts` and can be overridden with environment variables in
-`.env.local` (`NEXT_PUBLIC_PHONE`, `NEXT_PUBLIC_EMAIL`, …).
+`.env.local` (`NEXT_PUBLIC_PHONE`, `NEXT_PUBLIC_EMAIL`, ...).
+All contact details shipped with the demo are neutral placeholders
+(555 numbers, `example.com` email, generic address).
 
 ## Notes
 
 - Dark mode persists via `localStorage` and respects system preference.
-- The appointment form is a front-end demo — wire `onSubmit` in
-  `components/forms/AppointmentForm.tsx` to your CRM or an API route.
+- The appointment form posts to `app/api/appointments/route.ts`, which validates
+  the request. Connect it to your CRM, database or email service there.
 - Images are optimised WebP; replace the files in `public/images/` to rebrand.
