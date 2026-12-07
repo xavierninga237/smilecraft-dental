@@ -1,7 +1,13 @@
 # SmileCraft Dental
 
-A premium dental clinic website, built as a portfolio concept.
-Modern dentistry presented with an Apple-smooth, navy-and-gold aesthetic.
+**A dental clinic website built to get appointments booked.**
+
+**[Live demo](https://smilecraft.ninga.dev)** · **[Case study](https://www.xavierninga.com/work/smilecraft-dental.html)**
+
+![SmileCraft Dental homepage](https://www.xavierninga.com/assets/img/work/smilecraft-dental/cover.webp)
+
+A premium clinic website in Next.js and Tailwind CSS, with before and after sliders, dentist profiles,
+upfront prices, a live opening status and a validated booking form. Navy and gold, built mobile first.
 
 > **Status:** Concept / portfolio piece. All copy, pricing, dentist profiles
 > and testimonials are illustrative.
@@ -99,3 +105,7 @@ All contact details shipped with the demo are neutral placeholders
 - The appointment form posts to `app/api/appointments/route.ts`, which validates
   the request. Connect it to your CRM, database or email service there.
 - Images are optimised WebP; replace the files in `public/images/` to rebrand.
+
+---
+
+Built by **Xavier Ninga**, web developer. More work at [xavierninga.com](https://www.xavierninga.com).
